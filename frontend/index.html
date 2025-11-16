@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Cálculo de Juros Compostos — RECUP LP 2025</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 1.5rem; max-width: 720px; margin: auto; }
+    label { display:block; margin-top: .8rem; }
+    input { width: 100%; padding: .6rem; font-size: 1rem; margin-top: .2rem; }
+    button { margin-top: 1rem; padding: .8rem 1rem; font-size: 1rem; }
+    .result { margin-top: 1rem; padding: .8rem; border-radius: 8px; background: #f6f6f6; }
+    .error { color: #8b0000; margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <h1>Juros Compostos</h1>
+  <p>Preencha os valores e clique em Calcular.</p>
+
+  <form id="form">
+    <label>Principal (P)
+      <input id="principal" type="text" placeholder="Ex: 1000.50" required />
+    </label>
+
+    <label>Taxa anual (r) em decimal
+      <input id="rate" type="text" placeholder="Ex: 0.12 para 12%" required />
+    </label>
+
+    <label>Vezes por ano (n)
+      <input id="timesPerYear" type="number" min="1" step="1" value="1" required />
+    </label>
+
+    <label>Anos (t)
+      <input id="years" type="text" placeholder="Ex: 2 ou 2.5" required />
+    </label>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div id="error" class="error"></div>
+
+  <div id="output" class="result" style="display:none;">
+    <div><strong>Montante (A):</strong> <span id="amount"></span></div>
+    <ul id="details"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
